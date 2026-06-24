@@ -1,0 +1,77 @@
+// Prisma schema for NextFlow / Magica.
+// Postgres on Neon. Two URLs: pooled (DATABASE_URL) for the app, and an
+// unpooled direct URL (DATABASE_URL_UNPOOLED) for migrations.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// A saved workflow, owned by a Clerk user.
+model Workflow {
+  id        String   @id @default(cuid())
+  userId    String // Clerk user id — every query is scoped to this
+  name      String   @default("Untitled Workflow")
+  // The full React Flow graph (nodes + edges) as JSON.
+  graph     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  runs Run[]
+
+  @@index([userId])
+}
+
+enum RunStatus {
+  running
+  success
+  failed
+  partial
+}
+
+enum RunScope {
+  full
+  partial
+  single
+}
+
+// One execution of a workflow (full / multi-select / single node).
+model Run {
+  id          String    @id @default(cuid())
+  workflowId  String
+  workflow    Workflow  @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  userId      String
+  status      RunStatus @default(running)
+  scope       RunScope
+  startedAt   DateTime  @default(now())
+  finishedAt  DateTime?
+  durationMs  Int? // total wall-clock duration
+
+  nodeRuns NodeRun[]
+
+  @@index([workflowId])
+  @@index([userId])
+}
+
+// Per-node detail within a run (for the history panel's node-level expand).
+model NodeRun {
+  id         String    @id @default(cuid())
+  runId      String
+  run        Run       @relation(fields: [runId], references: [id], onDelete: Cascade)
+  nodeId     String // React Flow node id
+  nodeKind   String // request-inputs | crop-image | gemini | response
+  status     RunStatus @default(running)
+  inputs     Json? // resolved inputs used
+  output     Json? // produced output
+  error      String?
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  durationMs Int?
+
+  @@index([runId])
+}

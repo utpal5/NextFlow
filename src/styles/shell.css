@@ -1,0 +1,223 @@
+/* ==========================================================================
+   NextFlow app shell — matched to the Magica reference.
+   Promo banner + left sidebar + content area + audio widget.
+   ========================================================================== */
+
+:root {
+  --nf-sidebar-w: 240px;
+  --nf-promo-h: 40px;
+  --nf-shell-purple: #6d5cf5;
+  --nf-shell-purple-hover: #5b4ae0;
+}
+
+* { box-sizing: border-box; }
+
+.nf-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: #fff;
+}
+
+/* ---- promo banner ---- */
+.nf-promo {
+  height: var(--nf-promo-h);
+  flex-shrink: 0;
+  background: #e8242a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+}
+.nf-promo__text { display: inline-flex; align-items: center; gap: 8px; }
+.nf-promo__timer { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.nf-promo__cta {
+  background: #fff; color: #18181b; border: none; border-radius: 7px;
+  padding: 5px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+
+/* ---- shell body: sidebar + main ---- */
+.nf-shell__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.nf-shell__main {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+.nf-sidebar {
+  width: var(--nf-sidebar-w);
+  flex-shrink: 0;
+  border-right: 1px solid #ececef;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+  background: #fff;
+}
+.nf-sidebar__top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2px 6px 14px;
+}
+.nf-sidebar__brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+
+.nf-sidebar__nav { display: flex; flex-direction: column; gap: 2px; }
+.nf-navitem {
+  display: flex; align-items: center; gap: 11px;
+  padding: 8px 10px; border-radius: 9px;
+  font-size: 13.5px; color: #3f3f46; text-decoration: none; font-weight: 500;
+}
+.nf-navitem:hover { background: #f5f5f6; }
+.nf-navitem.is-active { background: #f0effe; color: var(--nf-shell-purple); }
+.nf-navitem.is-disabled { color: #3f3f46; }
+.nf-navitem__icon { display: inline-flex; color: inherit; opacity: 0.85; }
+
+.nf-sidebar__empty {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  color: #b6b6bd; font-size: 13px;
+}
+
+.nf-sidebar__bottom { display: flex; flex-direction: column; gap: 10px; }
+.nf-sidebar__settings {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid #e4e4e7; background: #fff; border-radius: 10px;
+  padding: 9px; font-size: 13px; font-weight: 500; color: #3f3f46; cursor: pointer;
+}
+.nf-sidebar__settings:hover { background: #f7f7f8; }
+.nf-sidebar__offer {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: none; background: var(--nf-shell-purple); color: #fff; border-radius: 10px;
+  padding: 11px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.nf-sidebar__offer:hover { background: var(--nf-shell-purple-hover); }
+.nf-sidebar__chev { display: flex; justify-content: center; color: #b6b6bd; }
+.nf-sidebar__user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 6px; border-top: 1px solid #f0f0f1;
+}
+.nf-sidebar__username { font-size: 13px; font-weight: 600; }
+
+/* ==========================================================================
+   Workflow page (header + full-bleed canvas)
+   ========================================================================== */
+.nf-workflowpage { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.nf-wfheader { padding: 16px 22px 0; flex-shrink: 0; }
+.nf-wfheader__titlerow { display: flex; align-items: center; gap: 12px; }
+.nf-backbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 9px;
+  border: 1px solid #e7e7ea; background: #fff; color: #3f3f46; text-decoration: none;
+}
+.nf-backbtn:hover { background: #f5f5f6; }
+.nf-wfheader__title { font-size: 19px; font-weight: 700; margin: 0; }
+
+.nf-tabs { display: flex; gap: 22px; margin-top: 14px; border-bottom: 1px solid #ececef; }
+.nf-tab {
+  border: none; background: none; cursor: pointer;
+  padding: 9px 2px; font-size: 14px; color: #8b8b93; font-weight: 500;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.nf-tab.is-active { color: #18181b; font-weight: 600; border-bottom-color: #18181b; }
+.nf-tab:disabled { cursor: default; }
+
+.nf-workflowpage__canvas { flex: 1; position: relative; min-height: 0; }
+
+/* ==========================================================================
+   Audio widget (cosmetic)
+   ========================================================================== */
+.nf-audio {
+  position: fixed; bottom: 22px; right: 26px; z-index: 60;
+  width: 96px; height: 64px; border-radius: 14px;
+  background: #18181b; box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  display: flex; align-items: center; justify-content: center;
+}
+.nf-audio__bars { display: flex; align-items: flex-end; gap: 5px; height: 28px; }
+.nf-audio__bar {
+  width: 5px; background: #a855f7; border-radius: 2px;
+  animation: nf-eq 0.9s ease-in-out infinite;
+}
+@keyframes nf-eq {
+  0%, 100% { height: 8px; }
+  50% { height: 26px; }
+}
+
+/* ==========================================================================
+   Auth pages
+   ========================================================================== */
+.nf-auth {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 22px;
+  background: #fafafa;
+}
+.nf-auth__brand { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+
+/* ==========================================================================
+   Dashboard
+   ========================================================================== */
+.nf-dash { padding: 28px 32px; max-width: 1000px; }
+.nf-dash__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+.nf-dash__title { font-size: 24px; font-weight: 700; margin: 0 0 4px; }
+.nf-dash__sub { color: #8b8b93; margin: 0; font-size: 14px; }
+.nf-dash__actions { display: flex; gap: 10px; }
+.nf-dash__newbtn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #6d5cf5; color: #fff; border: none; border-radius: 10px;
+  padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.nf-dash__newbtn:hover { filter: brightness(1.05); }
+.nf-dash__newbtn:disabled { opacity: 0.6; cursor: default; }
+.nf-dash__newbtn--ghost { background: #fff; color: #18181b; border: 1px solid #e7e7ea; }
+
+.nf-dash__loading, .nf-dash__empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; color: #8b8b93; padding: 80px 0;
+}
+.nf-dash__empty h3 { margin: 8px 0 0; color: #18181b; font-size: 17px; }
+.nf-dash__empty p { margin: 0 0 8px; font-size: 14px; }
+
+.nf-dash__list { display: flex; flex-direction: column; gap: 10px; }
+.nf-card {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; border: 1px solid #e7e7ea; border-radius: 12px;
+  padding: 6px 12px 6px 6px; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.nf-card:hover { border-color: #d4d4d8; box-shadow: 0 2px 10px rgba(24,24,27,0.05); }
+.nf-card__main {
+  display: flex; align-items: center; gap: 12px; flex: 1;
+  background: none; border: none; cursor: pointer; text-align: left; padding: 10px;
+}
+.nf-card__icon { color: #6d5cf5; flex-shrink: 0; }
+.nf-card__meta { display: flex; flex-direction: column; gap: 2px; }
+.nf-card__name { font-size: 14.5px; font-weight: 600; color: #18181b; }
+.nf-card__time { font-size: 12px; color: #8b8b93; }
+.nf-card__renameinput {
+  font-size: 14.5px; font-weight: 600; border: 1px solid #6d5cf5;
+  border-radius: 6px; padding: 2px 6px;
+}
+.nf-card__right { display: flex; align-items: center; gap: 4px; }
+.nf-iconbtn--danger:hover { color: #ef4444; background: #fef2f2; }
+
+.nf-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+}
+.nf-badge--running { background: #fef9c3; color: #a16207; }
+.nf-badge--success { background: #dcfce7; color: #166534; }
+.nf-badge--failed { background: #fee2e2; color: #b91c1c; }
+.nf-badge--partial { background: #fef9c3; color: #a16207; }
+
+.nf-spin { animation: nf-spin 0.8s linear infinite; }
+@keyframes nf-spin { to { transform: rotate(360deg); } }

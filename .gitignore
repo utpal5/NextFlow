@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env
+.env.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.trigger
+/prisma/migrations/dev.db*
+
+# clerk configuration (can include secrets)
+/.clerk/
