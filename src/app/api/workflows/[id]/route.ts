@@ -38,7 +38,9 @@ export async function PATCH(req: Request, { params }: Params) {
     where: { id },
     data: {
       ...(parsed.data.name !== undefined ? { name: parsed.data.name } : {}),
-      ...(parsed.data.graph !== undefined ? { graph: parsed.data.graph } : {}),
+      ...(parsed.data.graph !== undefined
+        ? { graph: parsed.data.graph as object }
+        : {}),
     },
     select: { id: true, name: true, updatedAt: true },
   });

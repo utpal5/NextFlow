@@ -257,7 +257,6 @@ async function triggerAndPoll(
       run.status === "CANCELED" ||
       run.status === "CRASHED" ||
       run.status === "SYSTEM_FAILURE" ||
-      run.status === "INTERRUPTED" ||
       run.status === "TIMED_OUT"
     ) {
       throw new Error(`Task ${taskId} ${run.status}`);

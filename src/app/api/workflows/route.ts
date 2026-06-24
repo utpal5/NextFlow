@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     data: {
       userId,
       name: parsed.data.name ?? "Untitled Workflow",
-      graph: parsed.data.graph ?? blankWorkflowGraph(),
+     graph: (parsed.data.graph ?? blankWorkflowGraph()) as object,
     },
     select: { id: true, name: true, updatedAt: true, createdAt: true },
   });
